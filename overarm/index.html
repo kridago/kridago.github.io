@@ -359,5 +359,43 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.js
 }).catch(function(){view.innerHTML='<div class="empty">Could not load overarm data.</div>';});
 })();
 </script>
+<style id="kg-theme">/* ===== KridaGo brand theme (navy · teal · orange, from the logo) ===== */
+:root{
+  --bg:#081028; --bg-soft:#0c1636;
+  --surface:#0f1b42; --surface-solid:#111f4a; --surface-hover:#172858;
+  --border:rgba(120,170,255,.12); --border-strong:rgba(120,170,255,.22);
+  --fg:#f3f6ff; --fg-muted:#9eacd2; --fg-subtle:#6b7aa6;
+  --acc:#1ec8b6; --acc-soft:rgba(30,200,182,.14); --acc-glow:rgba(30,200,182,.32);
+  --kg-orange:#f5821f; --kg-orange-soft:rgba(245,130,31,.16);
+  --gold:#f8c246; --silver:#cfd8e8; --bronze:#d98a4e;
+}
+html,body{background:var(--bg)!important}
+body{background:
+  radial-gradient(900px 520px at 12% -8%, rgba(30,200,182,.13), transparent 60%),
+  radial-gradient(900px 520px at 100% 0%, rgba(245,130,31,.11), transparent 60%),
+  var(--bg)!important}
+body::before{background:linear-gradient(180deg, rgba(12,22,54,.25), transparent 30%, rgba(4,8,22,.35))!important}
+.topbar{background:rgba(8,16,40,.94)!important;border-color:var(--border)!important}
+/* hero / feature panels that used green gradients */
+.hero,.cricket-hero,.arch-entry{background:
+  linear-gradient(135deg, rgba(17,31,74,.96), rgba(12,22,54,.96) 55%, rgba(40,28,30,.9))!important;
+  border-color:var(--border-strong)!important}
+.hero h1 span,.cricket-hero h1 span,.hero .kick{color:var(--kg-orange)!important}
+/* top switches: MEN/WOMEN teal, CIRCLE/OVERARM orange */
+.gswitch a.on{background:var(--acc)!important;color:#061226!important;border-color:var(--acc)!important}
+.gswitch.gsub a.on,.gswitch.sub2 a.on{background:var(--kg-orange)!important;color:#1a0d02!important;border-color:var(--kg-orange)!important}
+.gswitch a{border-color:var(--border-strong)!important}
+/* tabs / chips */
+.tabs a.on,.tabs button.on,.tab.on,.chip.on{background:var(--acc)!important;color:#061226!important;border-color:var(--acc)!important}
+a{accent-color:var(--acc)}
+::selection{background:rgba(245,130,31,.35)}
+.leader-val{color:var(--acc)!important;border-color:var(--acc)!important}
+.cricket-hero em,.hero-cross{color:var(--kg-orange)!important}
+.hero-live-dot{background:var(--kg-orange)!important;box-shadow:0 0 10px rgba(245,130,31,.6)!important}
+.hero-light-left,.hero-light-right{filter:hue-rotate(55deg) saturate(1.1)}
+.hero-stands,.hero-field,.hero-bottomline{border-color:rgba(140,180,255,.14)!important}
+.hero-stands,.hero-field{filter:hue-rotate(60deg)}
+:root{--surface2:#13224f;--or:#f5821f;--teal:#1ec8b6}
+</style>
 </body>
 </html>

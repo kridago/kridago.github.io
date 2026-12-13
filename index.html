@@ -2750,59 +2750,44 @@ var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 A
   });
 })();
 </script>
-<script>
-// ===== Live today: Anantam Overarm Trophy 2026 (auto-hides after 14 Dec 2026) =====
-(function LIVETOUR_INIT() {
-  var T = {
-    name: 'Anantam Overarm Trophy 2026', until: '2026-12-14',
-    base: 'https://cricheroes.com/tournament/2313147/anantam-overarm-trophy-2026',
-    m: [
-      ['28854720', 'marigold-marvels-vs-papyrus-strikers', 'Marigold Marvels', 'Papyrus Strikers'],
-      ['28854739', 'begonia-beamers-vs-caesar-kings', 'Begonia Beamers', 'Caesar Kings'],
-      ['28854761', 'zinnia-yoddhas-vs-alpine-titans', 'Zinnia Yoddhas', 'Alpine Titans'],
-      ['28854780', 'aspen-warriors-vs-gloria-greyhounds', 'Aspen Warriors', 'Gloria Greyhounds'],
-      ['28854810', 'lavender-eagles-vs-bonica-trojans', 'Lavender Eagles', 'Bonica Trojans'],
-      ['28854831', 'united-cornelians-vs-rosemary-fighters', 'United Cornelians', 'Rosemary Fighters'],
-      ['28854854', 'aster-striker-anantam-vs-bluebell-strikers', 'Aster Striker Anantam', 'Bluebell Strikers'],
-      ['28855032', 'primrose-elites-vs-cress-mavalas', 'Primrose Elites', 'Cress Mavalas'],
-      ['28867067', 'begonia-beamers-vs-marigold-marvels', 'Begonia Beamers', 'Marigold Marvels'],
-      ['28870457', 'aspen-warriors-vs-zinnia-yoddhas', 'Aspen Warriors', 'Zinnia Yoddhas'],
-      ['28870515', 'gloria-greyhounds-vs-alpine-titans', 'Gloria Greyhounds', 'Alpine Titans'],
-      ['28867043', 'papyrus-strikers-vs-caesar-kings', 'Papyrus Strikers', 'Caesar Kings'],
-      ['28881819', 'bonica-trojans-vs-united-cornelians', 'Bonica Trojans', 'United Cornelians'],
-      ['28882991', 'lavender-eagles-vs-rosemary-fighters', 'Lavender Eagles', 'Rosemary Fighters'],
-      ['28887433', 'cress-mavalas-vs-bluebell-strikers', 'Cress Mavalas', 'Bluebell Strikers'],
-      ['28887455', 'aster-striker-anantam-vs-primrose-elites', 'Aster Striker Anantam', 'Primrose Elites']
-    ]
-  };
-  if (new Date() > new Date(T.until + 'T23:59:59+05:30')) return;
-  var home = document.getElementById('home'); if (!home) return;
-  var st = document.createElement('style');
-  st.textContent = '.lt{margin:18px 0;padding:18px;border-radius:16px;border:1px solid var(--border-strong);background:var(--surface)}' +
-    '.lt-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#ff5a5a;text-transform:uppercase}' +
-    '.lt-dot{width:9px;height:9px;border-radius:50%;background:#ff3b3b;animation:ltp 1.2s infinite}@keyframes ltp{50%{opacity:.25}}' +
-    '.lt-t{font-size:22px;font-weight:900;margin:6px 0 4px}.lt-s{font-size:13px;color:var(--fg-muted);margin-bottom:12px}' +
-    '.lt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}' +
-    '.lt-m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);text-decoration:none;color:inherit}' +
-    '.lt-m:hover{border-color:var(--acc)}.lt-n{font-weight:700;font-size:14px;line-height:1.35}.lt-n small{display:block;font-weight:500;color:var(--fg-muted);font-size:12px}' +
-    '.lt-r{color:var(--acc)!important;font-weight:700!important;margin-top:2px}.lt-go{font-size:13px;font-weight:800;color:var(--acc);white-space:nowrap}' +
-    '.lt-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lt-b a{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--border-strong);color:inherit;text-decoration:none}.lt-b a:hover{border-color:var(--acc)}';
-  document.head.appendChild(st);
-  var box = document.createElement('section'); box.className = 'lt';
-  var h = '<div class="lt-k"><span class="lt-dot"></span>Live today</div><div class="lt-t">' + T.name + '</div>' +
-    '<div class="lt-s">' + T.m.length + ' league matches so far · 4 overs a side · Adavali, Dombivli. Finished matches open the KridaGo scorecard; live ones open CricHeroes.</div><div class="lt-g">';
-  T.m.forEach(function(x, i) {
-    h += '<a class="lt-m" data-id="' + x[0] + '" target="_blank" rel="noopener noreferrer" href="https://cricheroes.com/scorecard/' + x[0] + '/anantam-overarm-trophy-2026/' + x[1] + '/live">' +
-      '<span class="lt-n">' + x[2] + ' <small>vs ' + x[3] + '</small></span><span class="lt-go">Live score ›</span></a>';
-  });
-  h += '</div><div class="lt-b"><a target="_blank" rel="noopener noreferrer" href="' + T.base + '/matches/live-matches">● All live matches</a>' +
-    '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/points-table">Points table</a>' +
-    '<a target="_blank" rel="noopener noreferrer" href="' + T.base + '/leaderboard">Leaderboard</a></div>';
-  box.innerHTML = h;
-  fetch('/overarm/data.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){return r.json();}).then(function(d){var R={};(d.arch['2313147']||[]).forEach(function(m){R[m.id]=m.res;});var g=box.querySelector('.lt-g');var done=[];[].slice.call(g.children).forEach(function(a){var id=a.getAttribute('data-id');if(!R[id])return;a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('href','/overarm/#m/2313147/'+id);a.querySelector('.lt-go').textContent='Scorecard ›';var s=document.createElement('small');s.className='lt-r';s.textContent=R[id];a.querySelector('.lt-n').appendChild(s);done.push(a);});done.forEach(function(a){g.appendChild(a);});}).catch(function(){});
-  var first = home.querySelector('.cricket-hero') || home.querySelector('.arch-entry');
-  if (first) first.parentNode.insertBefore(box, first); else home.insertBefore(box, home.firstChild);
-})();
-</script>
+
+<style id="kg-theme">/* ===== KridaGo brand theme (navy · teal · orange, from the logo) ===== */
+:root{
+  --bg:#081028; --bg-soft:#0c1636;
+  --surface:#0f1b42; --surface-solid:#111f4a; --surface-hover:#172858;
+  --border:rgba(120,170,255,.12); --border-strong:rgba(120,170,255,.22);
+  --fg:#f3f6ff; --fg-muted:#9eacd2; --fg-subtle:#6b7aa6;
+  --acc:#1ec8b6; --acc-soft:rgba(30,200,182,.14); --acc-glow:rgba(30,200,182,.32);
+  --kg-orange:#f5821f; --kg-orange-soft:rgba(245,130,31,.16);
+  --gold:#f8c246; --silver:#cfd8e8; --bronze:#d98a4e;
+}
+html,body{background:var(--bg)!important}
+body{background:
+  radial-gradient(900px 520px at 12% -8%, rgba(30,200,182,.13), transparent 60%),
+  radial-gradient(900px 520px at 100% 0%, rgba(245,130,31,.11), transparent 60%),
+  var(--bg)!important}
+body::before{background:linear-gradient(180deg, rgba(12,22,54,.25), transparent 30%, rgba(4,8,22,.35))!important}
+.topbar{background:rgba(8,16,40,.94)!important;border-color:var(--border)!important}
+/* hero / feature panels that used green gradients */
+.hero,.cricket-hero,.arch-entry{background:
+  linear-gradient(135deg, rgba(17,31,74,.96), rgba(12,22,54,.96) 55%, rgba(40,28,30,.9))!important;
+  border-color:var(--border-strong)!important}
+.hero h1 span,.cricket-hero h1 span,.hero .kick{color:var(--kg-orange)!important}
+/* top switches: MEN/WOMEN teal, CIRCLE/OVERARM orange */
+.gswitch a.on{background:var(--acc)!important;color:#061226!important;border-color:var(--acc)!important}
+.gswitch.gsub a.on,.gswitch.sub2 a.on{background:var(--kg-orange)!important;color:#1a0d02!important;border-color:var(--kg-orange)!important}
+.gswitch a{border-color:var(--border-strong)!important}
+/* tabs / chips */
+.tabs a.on,.tabs button.on,.tab.on,.chip.on{background:var(--acc)!important;color:#061226!important;border-color:var(--acc)!important}
+a{accent-color:var(--acc)}
+::selection{background:rgba(245,130,31,.35)}
+
+.leader-val{color:var(--acc)!important;border-color:var(--acc)!important}
+.cricket-hero em,.hero-cross{color:var(--kg-orange)!important}
+.hero-live-dot{background:var(--kg-orange)!important;box-shadow:0 0 10px rgba(245,130,31,.6)!important}
+.hero-light-left,.hero-light-right{filter:hue-rotate(55deg) saturate(1.1)}
+.hero-stands,.hero-field,.hero-bottomline{border-color:rgba(140,180,255,.14)!important}
+.hero-stands,.hero-field{filter:hue-rotate(60deg)}
+</style>
 </body>
 </html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b0ed921be1269a9b794b153" data-netlify-site-id="dc402caf-0294-4d5b-82c6-afa2c1dca84d" data-agent-runner-id="6b0ed65fa287017f5b526970"></script>

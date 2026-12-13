@@ -20,6 +20,15 @@ a{color:inherit}
 .gswitch a{padding:8px 18px;border-radius:999px;border:1px solid var(--border-strong);text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em}
 .gswitch.sub2{margin-top:0}.gswitch.sub2 a{padding:6px 14px;font-size:12px}.gswitch.sub2 a.on{background:var(--or);border-color:var(--or);color:#1a0d00}
 .gswitch a.on{background:var(--acc);color:#04130c;border-color:var(--acc)}
+.lt{margin:0 0 18px;padding:18px;border-radius:16px;border:1px solid var(--border-strong);background:var(--surface)}
+.lt-k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#ff5a5a;text-transform:uppercase}
+.lt-dot{width:9px;height:9px;border-radius:50%;background:#ff3b3b;animation:ltp 1.2s infinite}@keyframes ltp{50%{opacity:.25}}
+.lt-t{font-size:22px;font-weight:900;margin:6px 0 4px}.lt-s{font-size:13px;color:var(--fg-muted);margin-bottom:12px}
+.lt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lt-m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);text-decoration:none;color:inherit}
+.lt-m:hover{border-color:var(--acc)}.lt-n{font-weight:700;font-size:14px;line-height:1.35}.lt-n small{display:block;font-weight:500;color:var(--fg-muted);font-size:12px}
+.lt-n .lt-r{color:var(--acc);font-weight:700;margin-top:2px}.lt-go{font-size:13px;font-weight:800;color:var(--acc);white-space:nowrap}
+.lt-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.lt-b a{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--border-strong);color:inherit;text-decoration:none}.lt-b a:hover{border-color:var(--acc)}
 .hero{margin:18px 0;padding:26px;border-radius:20px;background:linear-gradient(135deg,#0f1d18,#13261f 60%,#1b2a17);border:1px solid var(--border-strong)}
 .kick{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
 .hero h1{margin:8px 0 6px;font-size:40px;font-weight:900;line-height:1.05}
@@ -87,6 +96,7 @@ footer{margin-top:40px;color:var(--fg-muted);font-size:12px;text-align:center}
     <h1>Overarm. <span>Full pace.</span></h1>
     <p id="heroSub">Every overarm match, scorecard and record from Regency Anantam.</p>
   </section>
+  <section id="liveBox" hidden></section>
   <div class="controls">
     <select id="tsel"></select>
     <div class="tabs" id="tabs"></div>
@@ -319,12 +329,32 @@ view.addEventListener('click',function(e){
   var t=e.target.closest('[data-t]'); if(t){S.t=t.getAttribute('data-t');tsel.value=S.t;location.hash='stats';route();}
 });
 tsel.addEventListener('change',function(){S.t=tsel.value;Object.keys(S).forEach(function(k){if(k.indexOf('n_')===0)delete S[k];});route();});
+function renderLive(){
+  var L=D.live, box=document.getElementById('liveBox');
+  if(!L||!L.tid){box.hidden=true;return;}
+  if(new Date()>new Date((L.until||'2000-01-01')+'T23:59:59+05:30')){box.hidden=true;return;}
+  var T=D.tournaments.filter(function(t){return t.id===L.tid;})[0]||{name:''};
+  var done=(D.arch[L.tid]||[]).slice().reverse();
+  var h='<div class="lt-k"><span class="lt-dot"></span>Live today</div><div class="lt-t">'+esc(T.name)+'</div>'+
+    '<div class="lt-s">'+(done.length+(L.fx||[]).length)+' matches so far · '+done.length+' completed · 4 overs a side · Adavali, Dombivli. Finished matches open the KridaGo scorecard; live ones open CricHeroes.</div><div class="lt-g">';
+  (L.fx||[]).forEach(function(x){
+    h+='<a class="lt-m" target="_blank" rel="noopener noreferrer" href="https://cricheroes.com/scorecard/'+x[0]+'/'+L.slug+'/'+x[1]+'/live"><span class="lt-n">'+esc(x[2])+' <small>vs '+esc(x[3])+(x[4]?' · '+esc(x[4]):'')+'</small></span><span class="lt-go">Live score ›</span></a>';
+  });
+  done.forEach(function(m){
+    h+='<a class="lt-m" href="#m/'+L.tid+'/'+m.id+'"><span class="lt-n">'+esc(tcase(m.a[0]))+' <small>vs '+esc(tcase(m.b[0]))+(m.rd&&!/league/i.test(m.rd)?' · '+esc(m.rd):'')+'</small><small class="lt-r">'+esc(m.res)+'</small></span><span class="lt-go">Scorecard ›</span></a>';
+  });
+  var base='https://cricheroes.com/tournament/'+L.tid+'/'+L.slug;
+  h+='</div><div class="lt-b"><a target="_blank" rel="noopener noreferrer" href="'+base+'/matches/live-matches">● All live matches</a><a target="_blank" rel="noopener noreferrer" href="'+base+'/points-table">Points table</a><a target="_blank" rel="noopener noreferrer" href="'+base+'/leaderboard">Leaderboard</a></div>';
+  box.className='lt'; box.innerHTML=h; box.hidden=false;
+}
+function tcase(s){s=String(s||'');return s===s.toUpperCase()?s.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();}):s;}
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
   D=d;
   (function(){var o='<option value="All">All overarm tournaments</option>',yr='';D.tournaments.forEach(function(T){var y=tyear(T);if(y!==yr){if(yr)o+='</optgroup>';yr=y;o+='<optgroup label="'+y+'">';}o+='<option value="'+T.id+'">'+esc(T.name)+'</option>';});tsel.innerHTML=o+'</optgroup>';})();
   var tm=0;D.tournaments.forEach(function(T){tm+=(D.arch[T.id]||[]).length;});
   document.getElementById('heroSub').textContent=D.tournaments.length+' tournaments · '+tm+' matches · every scorecard and record from Regency Anantam overarm cricket.';
   document.getElementById('foot').textContent='KridaGo · Source: CricHeroes scorecards · Updated '+dfmt(D.updated);
+  renderLive();
   route();
 }).catch(function(){view.innerHTML='<div class="empty">Could not load overarm data.</div>';});
 })();

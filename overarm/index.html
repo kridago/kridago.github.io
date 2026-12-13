@@ -240,7 +240,7 @@ function renderStat(id){
   it.rows.slice(0,n).forEach(function(r,i){h+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.name)+'</span><span class="sub">'+r.m+' matches</span></td>';
     it.v(r).forEach(function(v,k){h+='<td'+(k===0?' class="big"':'')+'>'+v+'</td>';});h+='</tr>';});
   h+='</tbody></table>'+(it.rows.length>n?'<button class="more" data-more="'+id+'">Show more ('+(it.rows.length-n)+')</button>':'')+'</div>';
-  view.innerHTML=h;window.scrollTo(0,0);
+  view.innerHTML=h;toView();
 }
 // ---------- matches ----------
 function scoreLine(m,team){var i=m.inns.filter(function(x){return x.t===team&&x.n<3;})[0];return i?(i.s+' <span class="how">('+i.o+' ov)</span>'):(m.a[0]===team?m.a[1]:m.b[1]);}
@@ -273,7 +273,7 @@ function renderScorecard(tid,mid){
     h+='</tbody></table></div>';
   });
   h+='<p class="note"><a href="https://cricheroes.com/scorecard/'+mid+'/x/y/scorecard" target="_blank" rel="noopener noreferrer">View on CricHeroes ›</a></p></div>';
-  view.innerHTML=h; window.scrollTo(0,0);
+  view.innerHTML=h; toView();
 }
 // ---------- records ----------
 function renderRecords(){
@@ -314,6 +314,7 @@ function renderTours(){
 }
 // ---------- routing ----------
 var TABS=[['stats','Stats'],['matches','Matches & scorecards'],['records','Records'],['tournaments','Tournaments']];
+function toView(){var c=document.querySelector('.controls');if(!c){window.scrollTo(0,0);return;}var y=c.getBoundingClientRect().top+window.pageYOffset-12;window.scrollTo({top:Math.max(0,y),behavior:'auto'});}
 function route(){
   var h=location.hash.slice(1)||'stats', parts=h.split('/');
   var cur=parts[0]==='m'?'matches':(parts[0]==='s'?'stats':parts[0]);

@@ -350,7 +350,7 @@ tsel.addEventListener('change',function(){S.t=tsel.value;Object.keys(S).forEach(
 function renderLive(){
   var L=D.live, box=document.getElementById('liveBox');
   if(!L||!L.tid){box.hidden=true;return;}
-  if(new Date()>new Date((L.until||'2000-01-01')+'T23:59:59+05:30')){box.hidden=true;return;}
+  if(new Date()>=new Date((L.until||'2000-01-01')+'T00:00:00+05:30')){box.hidden=true;return;}
   var T=D.tournaments.filter(function(t){return t.id===L.tid;})[0]||{name:''};
   var done=(D.arch[L.tid]||[]).slice().reverse();
   var h='<div class="lt-k"><span class="lt-dot"></span>Live today</div><div class="lt-t">'+esc(T.name)+'</div>'+

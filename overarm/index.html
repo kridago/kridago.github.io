@@ -307,7 +307,20 @@ function renderRecords(){
     if(total>prev)add(w+1,total-prev,true);});});
   PS.sort(function(x,y){return y.v-x.v||(y.un?1:0)-(x.un?1:0);});
   var ord=function(n){return n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');};
-  view.innerHTML='<div class="grid">'+card('Highest partnerships',PS,function(r){return r.v+(r.un?'*':'')+'<span class="sub">'+ord(r.w)+' wkt</span>';},'rp')+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins.</p>';
+  // ---- titles: winners & runners-up of every tournament final (qualifiers excluded)
+  var TT={};
+  ms.forEach(function(m){var rd=(m.rd||'').trim();if(!/^final$/i.test(rd)||/qualifier/i.test(tname(m._t)))return;
+    var res=m.res||'',w=null,l=null;[m.a[0],m.b[0]].forEach(function(t){if(key(res).indexOf(key(t)+'won')===0)w=t;});
+    if(!w)return;l=(w===m.a[0]?m.b[0]:m.a[0]);
+    [[w,'w'],[l,'r']].forEach(function(p){var k=key(p[0]);if(!TT[k])TT[k]={team:tcase(p[0]),w:[],r:[]};TT[k][p[1]].push({t:tname(m._t),m:m});});});
+  var TA=Object.keys(TT).map(function(k){return TT[k];}).sort(function(x,y){return y.w.length-x.w.length||y.r.length-x.r.length||x.team.localeCompare(y.team);});
+  var tn=S.n_rt||6;
+  var th='<div class="card"><h3>Most titles</h3><table><tbody>';
+  if(!TA.length)th+='<tr><td class="l">No finals yet</td></tr>';
+  TA.slice(0,tn).forEach(function(r,i){var won=r.w.map(function(x){return esc(x.t);}).join(', '),ru=r.r.map(function(x){return esc(x.t);}).join(', ');
+    th+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.team)+'</span><span class="sub">'+(won?'🏆 '+won:'')+(won&&ru?'<br>':'')+(ru?'🥈 Runner-up: '+ru:'')+'</span></td><td class="big">'+r.w.length+'<span class="sub">'+(r.w.length===1?'title':'titles')+' · '+r.r.length+' RU</span></td></tr>';});
+  th+='</tbody></table>'+(TA.length>tn?'<button class="more" data-more="rt">Show more ('+(TA.length-tn)+')</button>':'')+'</div>';
+  view.innerHTML='<div class="grid">'+th+card('Highest partnerships',PS,function(r){return r.v+(r.un?'*':'')+'<span class="sub">'+ord(r.w)+' wkt</span>';},'rp')+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins. Titles count tournament finals only (qualifiers excluded); RU = runner-up.</p>';
 }
 function renderTours(){
   var h='',yr='';

@@ -313,12 +313,17 @@ function renderRecords(){
     var res=m.res||'',w=null,l=null;[m.a[0],m.b[0]].forEach(function(t){if(key(res).indexOf(key(t)+'won')===0)w=t;});
     if(!w)return;l=(w===m.a[0]?m.b[0]:m.a[0]);
     [[w,'w'],[l,'r']].forEach(function(p){var k=key(p[0]);if(!TT[k])TT[k]={team:tcase(p[0]),w:[],r:[]};TT[k][p[1]].push({t:tname(m._t),m:m});});});
-  var TA=Object.keys(TT).map(function(k){return TT[k];}).sort(function(x,y){return (y.w.length+y.r.length)-(x.w.length+x.r.length)||y.w.length-x.w.length||x.team.localeCompare(y.team);});
+  // 3rd place: winners of a "Third Position" match; Overarm Trophy 2026 placed the semi-final loser to the champions 3rd (organiser's ruling)
+  var THIRD_OVR={'2313147':'ZINNIA YODDHAS'};
+  function addThird(team,m){var k=key(team);if(!TT[k])TT[k]={team:tcase(team),w:[],r:[]};(TT[k].b=TT[k].b||[]).push({t:tname(m._t),m:m});}
+  ms.forEach(function(m){if(!/third/i.test(m.rd||'')||/qualifier/i.test(tname(m._t)))return;var res=m.res||'';[m.a[0],m.b[0]].forEach(function(t){if(key(res).indexOf(key(t)+'won')===0)addThird(t,m);});});
+  Object.keys(THIRD_OVR).forEach(function(tid){var fm=ms.filter(function(m){return m._t===tid&&/^final$/i.test((m.rd||'').trim());})[0];if(fm)addThird(THIRD_OVR[tid],fm);});
+  var TA=Object.keys(TT).map(function(k){return TT[k];}).sort(function(x,y){return (y.w.length+y.r.length)-(x.w.length+x.r.length)||y.w.length-x.w.length||(y.b||[]).length-(x.b||[]).length||x.team.localeCompare(y.team);});
   var tn=S.n_rt||6;
-  var th='<div class="card"><h3>Most finals (titles + runner-up)</h3><table><tbody>';
+  var th='<div class="card"><h3>Most finals (titles + runner-up)</h3><p class="note" style="margin:-4px 0 8px">🥉 3rd place shown too. Overarm Trophy 2026: Papyrus Strikers finished 4th, the first edition with a 4th place.</p><table><tbody>';
   if(!TA.length)th+='<tr><td class="l">No finals yet</td></tr>';
   TA.slice(0,tn).forEach(function(r,i){var won=r.w.map(function(x){return esc(x.t);}).join(', '),ru=r.r.map(function(x){return esc(x.t);}).join(', ');
-    th+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.team)+'</span><span class="sub">'+(won?'🏆 '+won:'')+(won&&ru?'<br>':'')+(ru?'🥈 Runner-up: '+ru:'')+'</span></td><td class="big">'+(r.w.length+r.r.length)+'<span class="sub">'+r.w.length+' '+(r.w.length===1?'title':'titles')+' · '+r.r.length+' RU</span></td></tr>';});
+    var bz=(r.b||[]).map(function(x){return esc(x.t);}).join(', ');th+='<tr><td class="l"><span class="rk'+(i<3?' rk'+(i+1):'')+'">'+(i+1)+'</span></td><td class="l"><span class="nm">'+esc(r.team)+'</span><span class="sub">'+[won?'🏆 '+won:'',ru?'🥈 Runner-up: '+ru:'',bz?'🥉 3rd: '+bz:''].filter(Boolean).join('<br>')+'</span></td><td class="big">'+(r.w.length+r.r.length)+'<span class="sub">'+r.w.length+' '+(r.w.length===1?'title':'titles')+' · '+r.r.length+' RU'+((r.b||[]).length?' · '+r.b.length+' 3rd':'')+'</span></td></tr>';});
   th+='</tbody></table>'+(TA.length>tn?'<button class="more" data-more="rt">Show more ('+(TA.length-tn)+')</button>':'')+'</div>';
   view.innerHTML='<div class="grid">'+th+card('Highest partnerships',PS,function(r){return r.v+(r.un?'*':'')+'<span class="sub">'+ord(r.w)+' wkt</span>';},'rp')+card('Highest team totals',R.high,sc,'rh')+card('Lowest team totals',R.low,sc,'rl')+card('Highest successful chases',R.chase,sc,'rc')+card('Lowest totals defended',R.defend,sc,'rd')+card('Biggest wins by runs',R.runs,function(r){return r.v+' runs';},'rr')+card('Biggest wins by wickets',R.wkts,function(r){return r.v+' wkts<span class="sub">'+r.v2+' balls left</span>';},'rw')+'</div><p class="note">Ties and super overs are left out of chases, defended totals and margins. Titles count tournament finals only (qualifiers excluded); RU = runner-up.</p>';
 }

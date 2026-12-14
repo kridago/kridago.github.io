@@ -307,16 +307,17 @@ function renderRecords(){
     if(total>prev)add(w+1,total-prev,true);});});
   PS.sort(function(x,y){return y.v-x.v||(y.un?1:0)-(x.un?1:0);});
   var ord=function(n){return n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');};
+  var tk=function(x){return String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');};
   // ---- titles: winners & runners-up of every tournament final (qualifiers excluded)
   var TT={};
   ms.forEach(function(m){var rd=(m.rd||'').trim();if(!/^final$/i.test(rd)||/qualifier/i.test(tname(m._t)))return;
-    var res=m.res||'',w=null,l=null;[m.a[0],m.b[0]].forEach(function(t){if(key(res).indexOf(key(t)+'won')===0)w=t;});
+    var res=m.res||'',w=null,l=null;[m.a[0],m.b[0]].forEach(function(t){if(tk(res).indexOf(tk(t)+'won')===0)w=t;});
     if(!w)return;l=(w===m.a[0]?m.b[0]:m.a[0]);
-    [[w,'w'],[l,'r']].forEach(function(p){var k=key(p[0]);if(!TT[k])TT[k]={team:tcase(p[0]),w:[],r:[]};TT[k][p[1]].push({t:tname(m._t),m:m});});});
+    [[w,'w'],[l,'r']].forEach(function(p){var k=tk(p[0]);if(!TT[k])TT[k]={team:tcase(p[0]),w:[],r:[]};TT[k][p[1]].push({t:tname(m._t),m:m});});});
   // 3rd place: winners of a "Third Position" match; Overarm Trophy 2026 placed the semi-final loser to the champions 3rd (organiser's ruling)
   var THIRD_OVR={'2313147':'ZINNIA YODDHAS'};
-  function addThird(team,m){var k=key(team);if(!TT[k])TT[k]={team:tcase(team),w:[],r:[]};(TT[k].b=TT[k].b||[]).push({t:tname(m._t),m:m});}
-  ms.forEach(function(m){if(!/third/i.test(m.rd||'')||/qualifier/i.test(tname(m._t)))return;var res=m.res||'';[m.a[0],m.b[0]].forEach(function(t){if(key(res).indexOf(key(t)+'won')===0)addThird(t,m);});});
+  function addThird(team,m){var k=tk(team);if(!TT[k])TT[k]={team:tcase(team),w:[],r:[]};(TT[k].b=TT[k].b||[]).push({t:tname(m._t),m:m});}
+  ms.forEach(function(m){if(!/third/i.test(m.rd||'')||/qualifier/i.test(tname(m._t)))return;var res=m.res||'';[m.a[0],m.b[0]].forEach(function(t){if(tk(res).indexOf(tk(t)+'won')===0)addThird(t,m);});});
   Object.keys(THIRD_OVR).forEach(function(tid){var fm=ms.filter(function(m){return m._t===tid&&/^final$/i.test((m.rd||'').trim());})[0];if(fm)addThird(THIRD_OVR[tid],fm);});
   var TA=Object.keys(TT).map(function(k){return TT[k];}).sort(function(x,y){return (y.w.length+y.r.length)-(x.w.length+x.r.length)||y.w.length-x.w.length||(y.b||[]).length-(x.b||[]).length||x.team.localeCompare(y.team);});
   var tn=S.n_rt||6;

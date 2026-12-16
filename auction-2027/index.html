@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081028">
+<title>KridaGo – RAPL 2027 Auction: Teams, Players, Groups &amp; Marquee</title>
+<meta name="description" content="RAPL 2027 (Season 6) player auction on KridaGo: every registered player in Men's Open and Men's 40+, player groups, marquee players and team purses.">
+<meta property="og:title" content="RAPL 2027 Auction · KridaGo">
+<meta property="og:description" content="Players, groups, marquee players and teams for the RAPL 2027 auction, Sat 19 Dec 2026.">
+<meta property="og:image" content="https://kridago.github.io/auction/kridago-logo.png">
+<link rel="icon" type="image/png" href="/auction/kridago-logo.png">
+<style>
+:root{
+  --bg:#081028; --bg-soft:#0c1636;
+  --surface:#0f1b42; --surface-2:#111f4a; --surface-hover:#172858;
+  --border:rgba(120,170,255,.12); --border-strong:rgba(120,170,255,.22);
+  --fg:#f3f6ff; --muted:#9eacd2; --subtle:#6b7aa6;
+  --acc:#1ec8b6; --acc-soft:rgba(30,200,182,.14);
+  --or:#f5821f; --or-soft:rgba(245,130,31,.16);
+  --gold:#f8c246; --gold-soft:rgba(248,194,70,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+body{background:radial-gradient(900px 520px at 12% -8%,rgba(30,200,182,.13),transparent 60%),radial-gradient(900px 520px at 100% 0%,rgba(245,130,31,.11),transparent 60%),var(--bg);min-height:100vh}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+.app{max-width:1120px;margin:0 auto;padding-bottom:44px}
+.topbar{background:rgba(8,16,40,.94);border-bottom:1px solid var(--border);padding:22px clamp(16px,3vw,32px)}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:inherit}
+.brand img{height:48px;width:auto;display:block;border-radius:10px}
+.brand p{margin:0;color:var(--muted);font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gswitch{display:flex;gap:8px;justify-content:center;margin:12px 16px 4px;flex-wrap:wrap}
+.gswitch a,.gswitch button{padding:8px 20px;border-radius:999px;border:1px solid var(--border-strong);background:transparent;color:inherit;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.gswitch a.on,.gswitch button.on{background:var(--acc);color:#061226;border-color:var(--acc)}
+.gswitch.gsub{margin-top:2px}
+.gswitch.gsub button{font-size:12px;padding:6px 14px}
+.gswitch.gsub button.on{background:var(--or);border-color:var(--or);color:#1a0d02}
+.gswitch.gsub button span{opacity:.7;font-weight:700;margin-left:4px}
+.pad{padding:0 clamp(16px,3vw,32px)}
+.hero{margin:18px clamp(16px,3vw,32px) 0;border-radius:20px;border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(17,31,74,.96),rgba(12,22,54,.96) 55%,rgba(40,28,30,.9));padding:24px clamp(18px,3vw,30px);display:flex;gap:20px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,130,31,.18),transparent 70%);pointer-events:none}
+.hero .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--or)}
+.hero h1{margin:4px 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;line-height:1.1}
+.hero h1 span{color:var(--or)}
+.hero .meta{color:var(--muted);font-size:14px;display:flex;gap:6px 16px;flex-wrap:wrap}
+.hero .grow{flex:1;min-width:240px}
+.hero .side{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.count{display:flex;gap:8px}
+.count div{min-width:64px;text-align:center;background:rgba(8,16,40,.7);border:1px solid var(--border-strong);border-radius:12px;padding:8px 6px}
+.count b{display:block;font-size:24px;line-height:1}
+.count small{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:800}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--or);color:#1a0d02;font-weight:800;font-size:13px;text-decoration:none;border:0;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px clamp(16px,3vw,32px) 0}
+.kpi{border-radius:14px;border:1px solid var(--border);background:linear-gradient(145deg,#111f4a,#0c1636);padding:14px 16px}
+.kpi .v{font-size:clamp(20px,2.3vw,26px);font-weight:800;letter-spacing:-.03em}
+.kpi .k{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:2px}
+.kpi.gold .v{color:var(--gold)} .kpi.acc .v{color:var(--acc)} .kpi.or .v{color:var(--or)}
+.tabs{display:flex;gap:6px;margin:22px clamp(16px,3vw,32px) 0;padding:5px;border-radius:14px;background:rgba(15,27,66,.7);border:1px solid var(--border);overflow-x:auto}
+.tabs button{flex:1;min-width:96px;padding:10px 12px;border-radius:10px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13px;letter-spacing:.04em;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#061226}
+#view{padding:18px clamp(16px,3vw,32px) 0}
+.sec{margin:0 0 26px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.sec-h h2{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#dbe4ff;display:flex;align-items:center;gap:8px}
+.sec-h h2::before{content:"";width:3px;height:13px;background:var(--acc);border-radius:2px}
+.sec-h .n{color:var(--subtle);font-size:12px;font-weight:700}
+.sec-h .more{margin-left:auto;font-size:12px;font-weight:800;color:var(--acc);background:none;border:0;cursor:pointer;padding:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.barrow{display:grid;grid-template-columns:minmax(110px,180px) 1fr 44px;gap:10px;align-items:center;font-size:13px;cursor:default}
+.barrow.click{cursor:pointer}
+.barrow.click:hover .lb{color:var(--fg)}
+.barrow .lb{color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barrow .tr{height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.barrow .tr i{display:block;height:100%;border-radius:6px}
+.barrow .ct{text-align:right;font-weight:800}
+.split{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend b{color:var(--fg)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day{text-align:center;border:1px solid var(--border);border-radius:12px;padding:10px 4px;background:rgba(8,16,40,.5)}
+.day b{display:block;font-size:22px}
+.day small{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.day em{display:block;font-style:normal;color:var(--subtle);font-size:11px;margin-top:2px}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+.mq{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.mq button{border:1px solid rgba(248,194,70,.35);background:linear-gradient(180deg,rgba(248,194,70,.1),rgba(15,27,66,.9));border-radius:14px;padding:10px 8px 12px;cursor:pointer;text-align:center}
+.mq button:hover{border-color:var(--gold)}
+.mq img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 8px;background:#0c1636}
+.mq .nm{font-weight:800;font-size:13px;line-height:1.25}
+.mq .rl{color:var(--muted);font-size:11px;margin-top:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.filters input,.filters select{background:#0c1636;border:1px solid var(--border-strong);color:var(--fg);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+.filters input{flex:1 1 220px}
+.filters input:focus,.filters select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--border-strong);background:transparent;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#061226}
+.shown{color:var(--subtle);font-size:12px;font-weight:700;margin:0 0 10px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.pc{display:flex;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;cursor:pointer;width:100%}
+.pc:hover{border-color:rgba(30,200,182,.5);background:var(--surface-hover)}
+.pc img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#0c1636}
+.pc.mq-on img{outline:2px solid var(--gold);outline-offset:1px}
+.pc .t{min-width:0;flex:1}
+.pc .nm{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .rl{color:var(--muted);font-size:12px;margin:1px 0 5px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.g{background:var(--gold-soft);color:var(--gold)}
+.tag.ret{background:var(--acc-soft);color:var(--acc)}
+.tag.new{background:var(--or-soft);color:var(--or)}
+.dots{display:inline-flex;gap:3px;margin-left:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.12)}
+.dots i.y{background:var(--acc)}
+.empty{color:var(--subtle);padding:24px;text-align:center;border:1px dashed var(--border-strong);border-radius:14px}
+.grp{margin:0 0 22px}
+.grp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.grp-h .sw{width:12px;height:12px;border-radius:4px;flex:none}
+.grp-h h3{margin:0;font-size:16px}
+.grp-h .c{font-weight:800;color:var(--muted);font-size:13px}
+.grp-h .mix{margin-left:auto;color:var(--subtle);font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tile{border:1px solid var(--border);background:rgba(15,27,66,.6);border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer}
+.tile:hover{border-color:rgba(30,200,182,.5)}
+.tile img{width:60px;height:60px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;background:#0c1636}
+.tile span{display:block;font-size:11.5px;font-weight:700;line-height:1.25}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.team{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.team .top{display:flex;gap:12px;align-items:center}
+.crest{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#061226;flex:none}
+.team h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+.team .ow{color:var(--muted);font-size:12.5px;margin-top:2px}
+.team .ow b{color:var(--fg);font-weight:700}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.money div{background:rgba(8,16,40,.6);border:1px solid var(--border);border-radius:10px;padding:7px 8px;text-align:center}
+.money small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);font-weight:800}
+.money b{font-size:14px}
+.money .u b{color:var(--or)} .money .l b{color:var(--acc)}
+.sq{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.trk{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.trk i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#9ff3e8)}
+.banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid rgba(245,130,31,.4);background:linear-gradient(135deg,rgba(245,130,31,.12),rgba(15,27,66,.5));margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.banner b{color:var(--fg)}
+.modal{position:fixed;inset:0;background:rgba(3,7,20,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.mbox{width:min(400px,100%);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:20px;padding:22px;position:relative;text-align:center}
+.mbox .x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+.mbox img{width:180px;height:180px;border-radius:22px;object-fit:cover;display:block;margin:4px auto 14px;background:#0c1636}
+.mbox h3{margin:0;font-size:21px;letter-spacing:-.02em}
+.mbox .rl{color:var(--muted);margin:4px 0 12px}
+.mbox .tags{justify-content:center;margin-bottom:14px}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border);font-size:13.5px;text-align:left}
+.mrow span{color:var(--muted)}
+.mrow b{text-align:right}
+footer{color:var(--subtle);padding:30px 16px 10px;font-size:11.5px;text-align:center}
+@media (max-width:600px){
+  .gswitch a{padding:7px 13px;font-size:12px}
+  .hero{gap:14px}
+  .count div{min-width:56px}
+  .barrow{grid-template-columns:110px 1fr 36px}
+  .mq{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+  .mq img{width:70px;height:70px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/auction/kridago-logo.png" alt="KridaGo logo">
+      <div><h1 class="sr">KridaGo</h1><p>Stats. Scores. Stories. One home for RA cricket.</p></div>
+    </a>
+  </header>
+  <nav class="gswitch" aria-label="Section"><a href="/">Men's</a><a href="/women/">Women's</a><a href="/legends/">Legends</a><a href="/auction-2027/" class="on">Auction</a></nav>
+  <nav class="gswitch gsub" id="catnav" aria-label="Auction category"></nav>
+
+  <section class="hero">
+    <div class="grow">
+      <div class="kick">RAPL 2027 · Season 6</div>
+      <h1>Player Auction <span id="catTitle"></span></h1>
+      <div class="meta"><span>Sat, 19 Dec 2026</span><span>Regency Anantam Clubhouse</span><span>RAPL matches 23–26 Jan 2027</span></div>
+    </div>
+    <div class="side">
+      <span class="status" id="status"><i></i>Player pool</span>
+      <div class="count" id="count"></div>
+      <a class="btn" href="/auction/">Live auction desk ›</a>
+    </div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="view"></main>
+
+  <footer>Player details from the RAPL 2027 Men's Open and Men's 40+ player catalogs. Squads, prices and purses will be added after the auction.<br>KridaGo · Stats. Scores. Stories.</footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+var PLAYERS = {"open":[["Aarush Bhosale","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o001.jpg"],["Aashwin Vishwakarma","All-Rounder","Marquee",1,[0,1,2,3],"o002.jpg"],["Abhijeet S. Chawan","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o003.jpg"],["Abhishek Labde","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o004.jpg"],["Abhishek Mishra","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o005.jpg"],["Abhishek Naphade","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o006.jpg"],["Abhishek Tiwari","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o007.jpg"],["Abhishek Vaidya","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o008.jpg"],["Adarsh Tiwari","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o009.jpg"],["Aditya Jadhav","Wicket Keeper Batsman","Marquee",1,[0,1,2,3],"o010.jpg"],["Aditya Thorat","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o011.jpg"],["Aditya Vishal Nair","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o012.jpg"],["Adwait Khatate","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o013.jpg"],["Adwait Nilesh More","Batting All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o014.jpg"],["Akash Dinkar Rane","Wicket Keeper Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o015.jpg"],["Akash Sonar","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o016.jpg"],["Akshay Gaonkar","Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"o017.jpg"],["Akshay Misal","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o018.jpg"],["Akshay Nagane","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o019.jpg"],["Amarendra Haldavnekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o020.jpg"],["Amit Jain","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o021.jpg"],["Amit Mahajan","All-Rounder","Pot 5 - Limited Availability",1,[0,1,3],"o022.jpg"],["Ammey Kheduulkar","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o023.jpg"],["Amol Bhairavnath Shiketode","Bowler","Marquee",1,[0,1,2,3],"o024.jpg"],["Amrut Kinage","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o025.jpg"],["Anand Rathinam","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o026.jpg"],["Aniket Sunil Gandhe","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o027.jpg"],["Anil Laxman Shetty","Batting All-Rounder","Marquee",1,[0,1,2,3],"o028.jpg"],["Anish Singh","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o029.jpg"],["Aradhya Rajesh Tharwal","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o030.jpg"],["Arnav Parab","Bowler","Pot 4 - Mix Pool",1,[0,1,2,3],"o031.jpg"],["Arun Vasudevan Nair","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o032.jpg"],["Arun Yadav","Wicket Keeper Batsman","Marquee",1,[0,1,2,3],"o033.jpg"],["Ashish Laxman Naik","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o034.jpg"],["Ashish Parab","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o035.jpg"],["Ashok Pakhare","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o036.jpg"],["Ashok Redekar","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o037.jpg"],["Atharva Vichare","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o038.jpg"],["Atish Sawant","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o039.jpg"],["Atul Pandey","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o040.jpg"],["Ayush Bisht","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o041.jpg"],["Bharat Karkera","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o042.jpg"],["Bhavesh Narendra Panchal","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o043.jpg"],["Chandrashekhar Patil","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o044.jpg"],["Chetan Gaonkar","Bowling All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o045.jpg"],["Chinmay Kajale","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o046.jpg"],["Darshan More","Batsman","Pot 5 - Limited Availability",0,[0,1,3],"o047.jpg"],["Dhairya Shelar","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o048.jpg"],["Dhananjay Tawade","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o049.jpg"],["Dhananjay Yadav (DJ)","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o050.jpg"],["Dnyanesh Chavan","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o051.jpg"],["Ganesh Parte","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o052.jpg"],["Ganesh Prakash Shinde","Batsman","Marquee",1,[0,1,2,3],"o053.jpg"],["Ganesh Sawant","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o054.jpg"],["Hardik Dattani","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o055.jpg"],["Harish Vookalega","Wicket Keeper Batsman","Marquee",1,[0,1,2,3],"o056.jpg"],["Jay Vasani","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o057.jpg"],["Jitu Pednekar","All-Rounder","Marquee",1,[0,1,2,3],"o058.jpg"],["Kaustubh Gavankar","Bowling All-Rounder","Pot 5 - Limited Availability",0,[0,3],"o059.jpg"],["Kaustubh Sawant","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o060.jpg"],["Ketan Gaonkar","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o061.jpg"],["Ketan Kurup","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o062.jpg"],["Keval Ganatra (Panda)","All-Rounder","Marquee",1,[0,1,2,3],"o063.jpg"],["Kiiran Bhaskar Bhoiir","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o064.jpg"],["Krunal Mehta","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o065.jpg"],["Kushal Sawant","All-Rounder","Pot 5 - Limited Availability",1,[0,1,3],"o066.jpg"],["Lalitsingh Bisht","All-Rounder","Marquee",1,[0,1,2,3],"o067.jpg"],["Mahendra Singh","Bowling All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o068.jpg"],["Mahesh Harmalkar","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o069.jpg"],["Mahesh Mahadev Salunke","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o070.jpg"],["Mandar S Mahale","Batsman","Pot 1 - All-Rounders",1,[0,1,2,3],"o071.jpg"],["Mangesh Jayant Modak (Maddy)","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o072.jpg"],["Manish Masurkar","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o073.jpg"],["Manish Singh","All-Rounder","Marquee",1,[0,1,2,3],"o074.jpg"],["Manish Singh","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o075.jpg"],["Manoj Mahadev Salunke","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o076.jpg"],["Mayank Shirsat","Bowler","Pot 4 - Mix Pool",1,[0,1,2,3],"o077.jpg"],["Mayur Jadhav","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o078.jpg"],["Mayur More","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o079.jpg"],["Mayur Narvekar","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o080.jpg"],["Mayuresh Mane","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o081.jpg"],["Mayuresh Vijaykumar Shirsat","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o082.jpg"],["Naresh Gangurde","All-Rounder","Marquee",1,[0,1,2,3],"o083.jpg"],["Neel Thakkar","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o084.jpg"],["Nikhil Laxman Parab","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o085.jpg"],["Nikhil Sohani","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o086.jpg"],["Nikhil Umale","All-Rounder","Marquee",1,[0,1,2,3],"o087.jpg"],["Nikhil Zunjarrao","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o088.jpg"],["Nilesh Shirke","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o089.jpg"],["Nimish Sharad Parab","Batting All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o090.jpg"],["Nivas Patil (Bantya)","Batsman","Pot 5 - Limited Availability",1,[0,1,3],"o091.jpg"],["Omkar Dattatray Shinde","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o092.jpg"],["Omkar Hariram Vishwakarma","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o093.jpg"],["Onkar Hemchandra Khude","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o094.jpg"],["Onkar Surve","Batsman","Pot 5 - Limited Availability",0,[0,1,3],"o095.jpg"],["Palak Shah","Bowling All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o096.jpg"],["Pankaj Patil","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o097.jpg"],["Paresh Maruti Narvekar","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o098.jpg"],["Pawan Shetty","Batsman","Marquee",1,[0,1,2,3],"o099.jpg"],["Piyush Salunkhe","All-Rounder","Marquee",1,[0,1,2,3],"o100.jpg"],["Prakash Arvind Pednekar","All-Rounder","Pot 5 - Limited Availability",0,[1,2,3],"o101.jpg"],["Pranav Kumbhar","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o102.jpg"],["Prashant Rahate","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o103.jpg"],["Prashant Singh","All-Rounder","Marquee",1,[0,1,2,3],"o104.jpg"],["Prashant Talekar","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o105.jpg"],["Prathamesh Ajit Haldankar","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o106.jpg"],["Pratik Ashok Band","Batting All-Rounder","Marquee",1,[0,1,2,3],"o107.jpg"],["Pratik Bhaskar More","Batsman","Pot 5 - Limited Availability",0,[0,1,3],"o108.jpg"],["Pratik Sohani","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o109.jpg"],["Punit Shrivastav","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o110.jpg"],["Raghu Muralidharan","Wicket Keeper Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o111.jpg"],["Rahul Dharmarajan","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o112.jpg"],["Rahul Kailas Pardeshi","Wicket Keeper Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o113.jpg"],["Rahul Patange","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"o114.jpg"],["Raj Shinde","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o115.jpg"],["Rajesh Shinde","All-Rounder","Marquee",1,[0,1,2,3],"o116.jpg"],["Rajvardhan Yadkikar","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o117.jpg"],["Rakesh Bhoir","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o118.jpg"],["Rakesh Karkera","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o119.jpg"],["Rakesh Unnithan","Bowling All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o120.jpg"],["Raman Shukla","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o121.jpg"],["Ravi Shetty Chavan","All-Rounder","Pot 5 - Limited Availability",0,[1,2,3],"o122.jpg"],["Raviraj Madane","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o123.jpg"],["Rohan Ramesh Rane","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o124.jpg"],["Rohit Devadiga","Batsman","Marquee",1,[0,1,2,3],"o125.jpg"],["Rohit Sawant","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o126.jpg"],["Rohit Subhash Jayawant","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o127.jpg"],["Rohit Upadhyay","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o128.jpg"],["Ronak Barbhaya","Bowler","Pot 4 - Mix Pool",1,[0,1,2,3],"o129.jpg"],["Ronak Mehta","All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"o130.jpg"],["Roshan Santosh Kalnath","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o131.jpg"],["Rudra Sawant","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o132.jpg"],["Rugved Rushikumar Chinta","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o133.jpg"],["Rupesh Gaikwad","Batting All-Rounder","Marquee",1,[0,1,2,3],"o134.jpg"],["Rupesh More","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o135.jpg"],["Rupesh Ramane","All-Rounder","Marquee",1,[0,1,2,3],"o136.jpg"],["Rupesh Sukum","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o137.jpg"],["Rushabh Barot","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o138.jpg"],["Rushabh Chordiya","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"o139.jpg"],["Sachin Jogdand","Bowler","Pot 4 - Mix Pool",1,[0,1,2,3],"o140.jpg"],["Sachin Nishad","Batting All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o141.jpg"],["Sagar Nehete","Batsman","Pot 1 - All-Rounders",1,[0,1,2,3],"o142.jpg"],["Sagar Sugandhi","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o143.jpg"],["Sahil Laxmikant Masurkar","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o144.jpg"],["Sahil Rajesh Tharwal","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o145.jpg"],["Sahil Yadav","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o146.jpg"],["Sai Mahadkar","Batting All-Rounder","Pot 5 - Limited Availability",1,[0,2,3],"o147.jpg"],["Sameer More","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o148.jpg"],["Sandeep Bhau Shinde","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"o149.jpg"],["Sandesh Suresh More","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o150.jpg"],["Sandip Gadekar","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o151.jpg"],["Sarat Nair","Bowler","Pot 4 - Mix Pool",0,[0,1,2,3],"o152.jpg"],["Sarthak Purushottam Rane","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o153.jpg"],["Shailesh Gupta","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o154.jpg"],["Shekhar Dhotre","All-Rounder","Marquee",1,[0,1,2,3],"o155.jpg"],["Shekhar Patil","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o156.jpg"],["Shreerang Amol Umalkar","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o157.jpg"],["Shreyas Bhamare","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o158.jpg"],["Shreyas D Lanjekar","All-Rounder","Marquee",1,[0,1,2,3],"o159.jpg"],["Shreyash Padmakar Desai","Bowling All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o160.jpg"],["Shrikant Potty","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o161.jpg"],["Shubham Sonna","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o162.jpg"],["Siddhant Deole","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o163.jpg"],["Siddhesh Rane","Batsman","Pot 5 - Limited Availability",0,[0,1,3],"o164.jpg"],["Sisir Bose","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o165.jpg"],["Somesh Kalyan Ramachandra","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o166.jpg"],["Soumik Shetty","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o167.jpg"],["Sourasish Roy","Batting All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o168.jpg"],["Sreejit Kurup","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"o169.jpg"],["Sumedh Hemant Raje","Batting All-Rounder","Marquee",1,[0,1,2,3],"o170.jpg"],["Sundar R","All-Rounder","Marquee",1,[0,1,2,3],"o171.jpg"],["Suraj Ghosh","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o172.jpg"],["Suraj Gothankar","Bowling All-Rounder","Pot 4 - Mix Pool",null,[],"o173.jpg"],["Suraj Gunagi","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o174.jpg"],["Suraj Shukla","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o175.jpg"],["Suraj Sudam Thorat","Batsman","Pot 5 - Limited Availability",1,[0,1,3],"o176.jpg"],["Suresh Mundel","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o177.jpg"],["Sushil Bhagwat","Batsman","Pot 1 - All-Rounders",1,[0,1,2,3],"o178.jpg"],["Swapnil Anant Manjrekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o179.jpg"],["Swapnil Gupte","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o180.jpg"],["Swapnil Nanche","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o181.jpg"],["Swaraj Mahadik","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o182.jpg"],["Tanay Radiya","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"o183.jpg"],["Tanmay Gaonkar","Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"o184.jpg"],["Tejas Desai","","Pot 1 - All-Rounders",null,[],"o185.jpg"],["Tejas Kadam","All-Rounder","Pot 5 - Limited Availability",0,[0,1,3],"o186.jpg"],["Tejas Parab","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o187.jpg"],["Tejas Shelar","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o188.jpg"],["Tirath Momaya","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o189.jpg"],["Tushar Satyavijay Ghatge","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o190.jpg"],["Uttam Heddurshetti","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"o191.jpg"],["Vaibhav Ramrao Desale","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o192.jpg"],["Varad Kalekar","Bowler","Pot 4 - Mix Pool",0,[0,1,2,3],"o193.jpg"],["Varun Shrotriya","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o194.jpg"],["Venkatesan Iyer","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o195.jpg"],["Vicky Saraiya","Bowling All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o196.jpg"],["Vijaykumar Yadav","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o197.jpg"],["Vinay Poojary","Batsman","Pot 4 - Mix Pool",1,[0,1,2,3],"o198.jpg"],["Vinayak Mohan Kadam","All-Rounder","Marquee",1,[0,1,2,3],"o199.jpg"],["Vinayak Negi","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o200.jpg"],["Vinit Parab","Batsman","Marquee",1,[0,1,2,3],"o201.jpg"],["Vipul Shedge","Bowling All-Rounder","Marquee",1,[0,1,2,3],"o202.jpg"],["Viraj Shamsundar Vardekar","Batsman","Pot 1 - All-Rounders",1,[0,1,2,3],"o203.jpg"],["Vishal Dikshit","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o204.jpg"],["Vishal Nandakumar Arekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"o205.jpg"],["Yadnyesh Bhuwad","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"o206.jpg"],["Yagnesh Jayaram Alva","All-Rounder","Pot 4 - Mix Pool",1,[0,1,2,3],"o207.jpg"],["Yash Deepak Gaonkar","Batsman","Pot 4 - Mix Pool",0,[0,1,2,3],"o208.jpg"],["Yuvaan Vishwakarma","All-Rounder","Pot 4 - Mix Pool",0,[0,1,2,3],"o209.jpg"]],"forty":[["AABA","All-Rounder","Pot 4 - Limited Availability",0,[0,1,3],"f001.jpg"],["Abhay Lande","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f002.jpg"],["Aditya Kothawale","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f003.jpg"],["Ajit Vitthal Kodkani","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f004.jpg"],["Amey Shirodkar","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f005.jpg"],["Amit Gori","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f006.jpg"],["Amit K Vaidya","Batsman","Marquee",1,[0,1,2,3],"f007.jpg"],["Amit Laxman Shetty","All-Rounder","Marquee",1,[0,1,2,3],"f008.jpg"],["Amoal Gharat","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f009.jpg"],["Amod Sathe","Bowler","Pot 3 - Bowlers",0,[0,1,2,3],"f010.jpg"],["Amol Chavan","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f011.jpg"],["Anand Murat Prajapati","Bowling All-Rounder","Pot 4 - Limited Availability",1,[0,1,3],"f012.jpg"],["Aniket Ajit Mhatre","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f013.jpg"],["Anshul Singh Rathore","All-Rounder","Pot 4 - Limited Availability",0,[2,3],"f014.jpg"],["Ashok Parde","Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f015.jpg"],["Ashwin Billava","Batsman","Marquee",1,[0,1,2,3],"f016.jpg"],["Atmaram Arvind Parab","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f017.jpg"],["Avdhoot Mengade","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f018.jpg"],["Balaji Mudaliar","Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f019.jpg"],["Basant Kanojia","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f020.jpg"],["Bharat Arun Nikam","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f021.jpg"],["Bharatesh Salian","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f022.jpg"],["Bhushan Borole","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f023.jpg"],["Bhushan Devadiga","All-Rounder","Pot 4 - Limited Availability",0,[0,1],"f024.jpg"],["Chandrakant Balu Thigale","All-Rounder","Marquee",1,[0,1,2,3],"f025.jpg"],["Dattatray Pagare","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f026.jpg"],["Deepak Shingote","Bowler","Pot 3 - Bowlers",0,[0,1,2,3],"f027.jpg"],["Desai Ashu D","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f028.jpg"],["Devendra Raghunath Parab","All-Rounder","Marquee",1,[0,1,2,3],"f029.jpg"],["Dhananjay Shelke","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f030.jpg"],["Dharmendra Gaur","Bowler","Pot 3 - Bowlers",0,[0,1,2,3],"f031.jpg"],["Dheeraj Vishwakarma","Bowling All-Rounder","Pot 4 - Limited Availability",0,[0,2,3],"f032.jpg"],["Dhiraj Mishra","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f033.jpg"],["Dhiraj Saswadkar","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f034.jpg"],["Dinesh Borhade","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f035.jpg"],["Dinesh Chaudhari","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f036.jpg"],["Dnyaneshwar Vishe","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f037.jpg"],["Harshad Kolhe","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f038.jpg"],["Hiten Shah","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f039.jpg"],["Jitendra I Singh","All-Rounder","Pot 4 - Limited Availability",0,[0,1,3],"f040.jpg"],["Jitu Nevarekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f041.jpg"],["Kaustubh Gadre","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f042.jpg"],["Kedar Chavan","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f043.jpg"],["Kiran Solanki","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f044.jpg"],["Kishor Baban Jadhav","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f045.jpg"],["Kishor Manjrekar","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f046.jpg"],["Mahendra Panhalekar","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f047.jpg"],["Mahesh Arun Pawar","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f048.jpg"],["Mahesh V Mhatre","All-Rounder","Marquee",1,[0,1,2,3],"f049.jpg"],["Mandar Yadav","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f050.jpg"],["Mangesh RK - Mark","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f051.jpg"],["Manish Kulkarni","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f052.jpg"],["Manoj Nimba Patil","Wicket Keeper Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f053.jpg"],["Manoj Sontakke","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f054.jpg"],["Mayur Gaikwad","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f055.jpg"],["Milind Manohar Kamble","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f056.jpg"],["Nagesh Bedekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f057.jpg"],["Nilesh Gharge","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f058.jpg"],["Nilesh L Dhanawade","Bowling All-Rounder","Pot 4 - Limited Availability",0,[0,1,3],"f059.jpg"],["Nilesh Mandve","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f060.jpg"],["Nilesh More","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f061.jpg"],["Nilesh Shinde","All-Rounder","Marquee",1,[0,1,2,3],"f062.jpg"],["Nilesh V Kadam","Wicket Keeper Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f063.jpg"],["Ninad Mohite","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f064.jpg"],["Nitesh Ghag","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f065.jpg"],["Nitin Dhame","Wicket Keeper Batsman","Pot 4 - Limited Availability",1,[0,1,3],"f066.jpg"],["Nitin Ganpat Shelar","Batting All-Rounder","Pot 4 - Limited Availability",0,[0,1,3],"f067.jpg"],["Nitin M.Dhumale","All-Rounder","Marquee",1,[0,1,2,3],"f068.jpg"],["Nitin Rahate","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f069.jpg"],["Nitin V Mysorkar","All-Rounder","Pot 4 - Limited Availability",1,[1,2,3],"f070.jpg"],["Paras Shah","Batsman","Pot 1 - All-Rounders",1,[0,1,2,3],"f071.jpg"],["Paresh Ramesh More","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f072.jpg"],["Peter Dsouza","All-Rounder","Marquee",1,[0,1,2,3],"f073.jpg"],["Prakash Dattaram Dhamapurkar","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f074.jpg"],["Prasad Ashok Salunke","All-Rounder","Marquee",1,[0,1,2,3],"f075.jpg"],["Prasad Kulkarni","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f076.jpg"],["Prasad Suresh Sawant","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f077.jpg"],["Prashant More","Batting All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f078.jpg"],["Prathamesh Desai","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f079.jpg"],["Pravin Bagve","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f080.jpg"],["Pravin Gade","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f081.jpg"],["Pravin Mahadeo Nirgun","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f082.jpg"],["Pravin Shewale","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f083.jpg"],["Preetam Heddurshetti","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f084.jpg"],["Raghavendra Jahagirdar","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f085.jpg"],["Rahul Prakash Bharambe","Wicket Keeper Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f086.jpg"],["Rahul Revlana","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f087.jpg"],["Rajesh Bhadale","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f088.jpg"],["Rajesh Dubey","All-Rounder","Marquee",1,[0,1,2,3],"f089.jpg"],["Rajesh Iyer","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f090.jpg"],["Rakesh Shirsat","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f091.jpg"],["Ravi Bhuibhar","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f092.jpg"],["Rohan Dighe","Wicket Keeper Batsman","Marquee",1,[1,2,3],"f093.jpg"],["Rohidas Koyande","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f094.jpg"],["Sachin Mahadik","Batsman","Pot 4 - Limited Availability",0,[0,1,3],"f095.jpg"],["Sachin Ubhare","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f096.jpg"],["Sagar Chandrakant Teli","Batsman","Pot 4 - Limited Availability",0,[0,1,3],"f097.jpg"],["Sameer Lad","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f098.jpg"],["Sandeep Bhalekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f099.jpg"],["Sandeep Sardesai","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f100.jpg"],["Sanjay Maruti Gurav","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f101.jpg"],["Sankalp Kale","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f102.jpg"],["Satish Patil","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f103.jpg"],["Shailesh Vichare","All-Rounder","Marquee",1,[0,1,2,3],"f104.jpg"],["Shekhar Madhukar Dhanorkar","Wicket Keeper Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f105.jpg"],["Shrikant Kumthekar","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f106.jpg"],["Sudesh More","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f107.jpg"],["Sudhir Mamdapur","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f108.jpg"],["Suhas Khatate","Batsman","Pot 2 - Batsmen",0,[0,1,2,3],"f109.jpg"],["Sumit Prakash Mhatre","All-Rounder","Pot 1 - All-Rounders",0,[0,1,2,3],"f110.jpg"],["Surendra Shilotri","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f111.jpg"],["Suryakant Solapure","Batsman","Pot 4 - Limited Availability",0,[0,1,3],"f112.jpg"],["Sushil Jaiswal","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f113.jpg"],["Tushar Patil","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f114.jpg"],["Ujjwal Sharma","Batsman","Pot 4 - Limited Availability",0,[1,2,3],"f115.jpg"],["Vidhyadhar Kalyan Dikshit","Batting All-Rounder","Pot 2 - Batsmen",0,[0,1,2,3],"f116.jpg"],["Vijay Chaurasia","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f117.jpg"],["Vijay Govind Phade","Bowling All-Rounder","Pot 3 - Bowlers",0,[0,1,2,3],"f118.jpg"],["Vishal Alishetty","Batting All-Rounder","Marquee",1,[0,1,2,3],"f119.jpg"],["Vishal Gadhire","Batsman","Pot 2 - Batsmen",1,[0,1,2,3],"f120.jpg"],["Vishal Vijay Shelar","Batting All-Rounder","Pot 4 - Limited Availability",0,[0,1],"f121.jpg"],["Vivek","All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f122.jpg"],["Yogesh Potdar","Bowler","Pot 3 - Bowlers",1,[0,1,2,3],"f123.jpg"],["Ashish Patil","Batting All-Rounder","Pot 2 - Batsmen",1,[0,1,2,3],"f124.jpg"],["Bhausaheb Mechkar","All-Rounder","Marquee",1,[0,1,2,3],"f125.jpg"],["Prathamesh Halbe","All-Rounder","Marquee",1,[0,1,2,3],"f126.jpg"],["Satish Ashok Avhad","Bowling All-Rounder","Pot 3 - Bowlers",1,[0,1,2,3],"f127.jpg"],["Tejas Patil","Bowling All-Rounder","Pot 1 - All-Rounders",1,[0,1,2,3],"f128.jpg"]]};
+var AUCTION_DATE = new Date('2026-12-19T00:00:00+05:30');
+var CATS = {
+  open: { label: "Men's Open", short: 'Open', squad: 14, purse: '1 Cr', base: '1 Lac',
+    teams: [["Anantam Cobras","Rajesh Dubey","Bhushan Borole"],["Anantam Eagles","Jitu Pednekar","Amey Kuware"],["Anantam Grizzlies","Abhishek Parab"],["Anantam Jaguar","Sagar Sugandhi","Paras Shah"],["Anantam Tuskers","Amol Chavan","Datta Pagare"],["Anantam Vasuki","Atul Pandey","Shubham Sonna"],["Dark Horse","Manish Singh","Lalitsingh Bisht"],["Golden Garuda","Hiten Shah","Manoj Sontakke"],["Golden Phoenix","Suraj Gothankar","Shrikant Kumthekar"],["Lightning Tigers","Amol Bhairavnath Shiketode","Manish Masurkar"],["Mighty Bison","Tejas Desai","Mayuresh Vijaykumar Shirsat"],["Rams XI","Pravin Gade","Pravin Bagve"],["Regency Rhinos","Mandar Yadav","Alpesh Shete"],["Scorpion Warriors","Shivaji Warule","Joel Dsilva"]] },
+  forty: { label: "Men's 40+", short: '40+', squad: 15, purse: '1 Cr', base: null,
+    teams: [["Anantam Bulls","Paras Shah","Sagar Sugandhi"],["Anantam Cobras","Bhushan Borole","Rajesh Dubey"],["Anantam Eagles","Mangesh RK (Mark)","Prashant More"],["Anantam Lions","Kishor Manjrekar","Deepak Shingote"],["Cosmic Cheetahs","Nitesh Ghag","Nilesh More"],["Husky Hunters","Manoj Sontakke","Sandeep Bhalekar"],["Killer Whales","Sameer Lad"],["Knight Panthers","Kiran Solanki","Prasad Kulkarni"]] }
+};
+var DAY_LABELS = ['23 Jan', '24 Jan', '25 Jan', '26 Jan'];
+var GROUP_COLORS = ['#f8c246', '#1ec8b6', '#60a5fa', '#f5821f', '#a78bfa', '#f472b6', '#94a3b8'];
+var ROLE_ORDER = ['Batsman', 'Wicket Keeper Batsman', 'Batting All-Rounder', 'All-Rounder', 'Bowling All-Rounder', 'Bowler'];
+
+var S = { cat: 'open', tab: 'summary', q: '', grp: '', role: '', hist: 'all', full: false };
+
+function E(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function pl(cat) { return PLAYERS[cat].map(function (r, i) { return { id: cat + i, name: r[0], role: r[1], group: r[2], prev: r[3], days: r[4], img: 'p/' + r[5] }; }); }
+var DATA = { open: pl('open'), forty: pl('forty') };
+function groupKey(g) { if (g === 'Marquee') return 0; var m = g.match(/Pot\s*(\d+)/); return m ? +m[1] : 99; }
+function groupName(g) { return g.replace(/\s*-\s*/, ' · '); }
+function groupsOf(ps) {
+  var m = {}; ps.forEach(function (p) { (m[p.group] = m[p.group] || []).push(p); });
+  return Object.keys(m).sort(function (a, b) { return groupKey(a) - groupKey(b) || a.localeCompare(b); }).map(function (g, i) { return { name: g, color: GROUP_COLORS[i % GROUP_COLORS.length], players: m[g] }; });
+}
+function colorOf(cat, g) { var gs = groupsOf(DATA[cat]); for (var i = 0; i < gs.length; i++) if (gs[i].name === g) return gs[i].color; return '#94a3b8'; }
+function roleLabel(r) { return r || 'Role not listed'; }
+function initials(n) { return n.split(/\s+/).filter(function (w) { return /^[A-Za-z]/.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
+
+function setHash() { var h = '#' + S.cat + (S.tab !== 'summary' ? '/' + S.tab : ''); if (location.hash !== h) history.replaceState(null, '', h); }
+function readHash() {
+  var p = location.hash.replace('#', '').split('/');
+  if (CATS[p[0]]) S.cat = p[0];
+  if (['summary', 'players', 'groups', 'teams'].indexOf(p[1]) >= 0) S.tab = p[1]; else S.tab = 'summary';
+}
+
+function renderCatNav() {
+  var nav = document.getElementById('catnav'); nav.innerHTML = '';
+  Object.keys(CATS).forEach(function (k) {
+    var b = E('button', k === S.cat ? 'on' : '', CATS[k].label);
+    var s = E('span', '', '· ' + DATA[k].length); b.appendChild(s);
+    b.onclick = function () { S.cat = k; S.grp = ''; S.role = ''; S.q = ''; S.hist = 'all'; S.full = false; render(); };
+    nav.appendChild(b);
+  });
+}
+
+function renderHero() {
+  document.getElementById('catTitle').textContent = '· ' + CATS[S.cat].short;
+  var now = new Date(), diff = AUCTION_DATE - now;
+  var st = document.getElementById('status'), cnt = document.getElementById('count');
+  cnt.innerHTML = '';
+  if (diff > 0) {
+    st.lastChild.textContent = 'Player pool · auction not held yet';
+    var d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4);
+    [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].forEach(function (x) { var b = E('div'); b.appendChild(E('b', '', String(x[0]))); b.appendChild(E('small', '', x[1])); cnt.appendChild(b); });
+  } else if (diff > -864e5) {
+    st.lastChild.textContent = 'Auction day';
+  } else {
+    st.lastChild.textContent = 'Registered player pool';
+  }
+}
+
+function renderKpis() {
+  var ps = DATA[S.cat], c = CATS[S.cat], k = document.getElementById('kpis'); k.innerHTML = '';
+  var mq = ps.filter(function (p) { return p.group === 'Marquee'; }).length;
+  var ret = ps.filter(function (p) { return p.prev === 1; }).length;
+  var nw = ps.filter(function (p) { return p.prev === 0; }).length;
+  var full = ps.filter(function (p) { return p.days.length === 4; }).length;
+  var slots = c.teams.length * c.squad;
+  [[ps.length, 'Players', ''], [c.teams.length, 'Teams', 'acc'], [c.squad, 'Squad size', ''], [slots, 'Squad slots', ''], ['₹' + c.purse, 'Purse per team', 'or'], [mq, 'Marquee', 'gold'], [ret, 'Played RAPL before', 'acc'], [nw, 'New to RAPL', 'or'], [full, 'All 4 match days', '']].forEach(function (x) {
+    var d = E('div', 'kpi ' + x[2]); d.appendChild(E('div', 'v', String(x[0]))); d.appendChild(E('div', 'k', x[1])); k.appendChild(d);
+  });
+}
+
+function renderTabs() {
+  var t = document.getElementById('tabs'); t.innerHTML = '';
+  [['summary', 'Summary'], ['players', 'Players'], ['groups', 'Groups'], ['teams', 'Teams']].forEach(function (x) {
+    var b = E('button', S.tab === x[0] ? 'on' : '', x[1]); b.setAttribute('role', 'tab');
+    b.onclick = function () { S.tab = x[0]; render(); };
+    t.appendChild(b);
+  });
+}
+
+function sec(title, n, moreTxt, moreFn) {
+  var s = E('section', 'sec'), h = E('div', 'sec-h');
+  h.appendChild(E('h2', '', title)); if (n != null) h.appendChild(E('span', 'n', n));
+  if (moreTxt) { var m = E('button', 'more', moreTxt); m.onclick = moreFn; h.appendChild(m); }
+  s.appendChild(h); return s;
+}
+function bar(label, n, total, color, onclick) {
+  var r = E('div', 'barrow' + (onclick ? ' click' : '')); r.appendChild(E('div', 'lb', label));
+  var tr = E('div', 'tr'), i = E('i'); i.style.width = (total ? n * 100 / total : 0) + '%'; i.style.background = color; tr.appendChild(i); r.appendChild(tr);
+  r.appendChild(E('div', 'ct', String(n))); if (onclick) r.onclick = onclick; return r;
+}
+function dots(days) { var d = E('span', 'dots'); d.title = days.length ? 'Available: ' + days.map(function (x) { return DAY_LABELS[x]; }).join(', ') : 'Dates not listed'; for (var i = 0; i < 4; i++) d.appendChild(E('i', days.indexOf(i) >= 0 ? 'y' : '')); return d; }
+function histTag(p) { return p.prev === 1 ? E('span', 'tag ret', 'Played RAPL') : p.prev === 0 ? E('span', 'tag new', 'New') : null; }
+function img(p, cls) { var i = E('img', cls || ''); i.loading = 'lazy'; i.src = p.img; i.alt = p.name; return i; }
+
+function viewSummary(v) {
+  var ps = DATA[S.cat], groups = groupsOf(ps);
+  var mq = groups.filter(function (g) { return g.name === 'Marquee'; })[0];
+  if (mq) {
+    var s = sec('Marquee players', mq.players.length + ' players', 'All marquee ›', function () { S.tab = 'players'; S.grp = 'Marquee'; render(); });
+    var g = E('div', 'mq');
+    mq.players.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
+      var b = E('button'); b.appendChild(img(p)); b.appendChild(E('div', 'nm', p.name)); b.appendChild(E('div', 'rl', roleLabel(p.role)));
+      b.onclick = function () { openPlayer(p); }; g.appendChild(b);
+    });
+    s.appendChild(g); v.appendChild(s);
+  }
+  var two = E('div', 'two');
+  var gc = E('div', 'card'), gs = sec('Player groups', groups.length + ' groups'); gs.style.margin = '0';
+  var bars = E('div', 'bars');
+  groups.forEach(function (g) { bars.appendChild(bar(groupName(g.name), g.players.length, ps.length, g.color, function () { S.tab = 'players'; S.grp = g.name; render(); })); });
+  gs.appendChild(bars); gc.appendChild(gs); two.appendChild(gc);
+
+  var rc = E('div', 'card'), rs = sec('Playing roles'); rs.style.margin = '0';
+  var rb = E('div', 'bars'), rm = {};
+  ps.forEach(function (p) { var r = roleLabel(p.role); rm[r] = (rm[r] || 0) + 1; });
+  Object.keys(rm).sort(function (a, b) { var ia = ROLE_ORDER.indexOf(a), ib = ROLE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).forEach(function (r) {
+    rb.appendChild(bar(r, rm[r], ps.length, 'linear-gradient(90deg,#1ec8b6,#9ff3e8)', r === 'Role not listed' ? null : function () { S.tab = 'players'; S.role = r; render(); }));
+  });
+  rs.appendChild(rb); rc.appendChild(rs); two.appendChild(rc);
+  v.appendChild(two);
+
+  var two2 = E('div', 'two'); two2.style.marginTop = '14px';
+  var ac = E('div', 'card'), as = sec('Match-day availability'); as.style.margin = '0';
+  var dg = E('div', 'days');
+  DAY_LABELS.forEach(function (lab, i) {
+    var n = ps.filter(function (p) { return p.days.indexOf(i) >= 0; }).length, d = E('div', 'day');
+    d.appendChild(E('small', '', lab)); d.appendChild(E('b', '', String(n))); d.appendChild(E('em', '', (ps.length - n) + ' not available')); dg.appendChild(d);
+  });
+  as.appendChild(dg);
+  var full = ps.filter(function (p) { return p.days.length === 4; }).length;
+  as.appendChild(E('p', 'note', full + ' of ' + ps.length + ' players are available on all four match days.'));
+  ac.appendChild(as); two2.appendChild(ac);
+
+  var hc = E('div', 'card'), hs = sec('RAPL experience'); hs.style.margin = '0';
+  var ret = ps.filter(function (p) { return p.prev === 1; }).length, nw = ps.filter(function (p) { return p.prev === 0; }).length, un = ps.length - ret - nw;
+  var sp = E('div', 'split');
+  [[ret, 'var(--acc)'], [nw, 'var(--or)'], [un, 'rgba(255,255,255,.15)']].forEach(function (x) { if (!x[0]) return; var i = E('div'); i.style.width = (x[0] * 100 / ps.length) + '%'; i.style.background = x[1]; sp.appendChild(i); });
+  hs.appendChild(sp);
+  var lg = E('div', 'legend');
+  [[ret, 'Played RAPL before', 'var(--acc)'], [nw, 'New to RAPL', 'var(--or)']].concat(un ? [[un, 'Not listed', 'rgba(255,255,255,.15)']] : []).forEach(function (x) {
+    var s2 = E('span'), i = E('i'); i.style.background = x[2]; s2.appendChild(i); s2.appendChild(E('b', '', String(x[0]))); s2.appendChild(document.createTextNode(' ' + x[1] + ' (' + Math.round(x[0] * 100 / ps.length) + '%)')); lg.appendChild(s2);
+  });
+  hs.appendChild(lg);
+  var newMq = ps.filter(function (p) { return p.prev === 0 && p.group === 'Marquee'; }).length;
+  var newByGroup = groupsOf(ps.filter(function (p) { return p.prev === 0; })).sort(function (a, b) { return b.players.length - a.players.length; })[0];
+  if (newByGroup) hs.appendChild(E('p', 'note', 'Most new players are in ' + groupName(newByGroup.name) + ' (' + newByGroup.players.length + ').' + (newMq ? ' ' + newMq + ' marquee player' + (newMq > 1 ? 's are' : ' is') + ' new to RAPL.' : '')));
+  hc.appendChild(hs); two2.appendChild(hc);
+  v.appendChild(two2);
+}
+
+function viewPlayers(v) {
+  var ps = DATA[S.cat], f = E('div', 'filters');
+  var q = E('input'); q.type = 'search'; q.placeholder = 'Search players by name…'; q.value = S.q;
+  q.oninput = function () { S.q = q.value; drawList(); };
+  f.appendChild(q);
+  var gsel = E('select'); gsel.appendChild(new Option('All groups', ''));
+  groupsOf(ps).forEach(function (g) { gsel.appendChild(new Option(groupName(g.name) + ' (' + g.players.length + ')', g.name)); });
+  gsel.value = S.grp; gsel.onchange = function () { S.grp = gsel.value; drawList(); }; f.appendChild(gsel);
+  var rsel = E('select'); rsel.appendChild(new Option('All roles', ''));
+  ROLE_ORDER.forEach(function (r) { var n = ps.filter(function (p) { return p.role === r; }).length; if (n) rsel.appendChild(new Option(r + ' (' + n + ')', r)); });
+  rsel.value = S.role; rsel.onchange = function () { S.role = rsel.value; drawList(); }; f.appendChild(rsel);
+  v.appendChild(f);
+  var ch = E('div', 'chips');
+  [['all', 'All'], ['ret', 'Played RAPL'], ['new', 'New to RAPL']].forEach(function (x) {
+    var b = E('button', 'chip' + (S.hist === x[0] ? ' on' : ''), x[1]); b.onclick = function () { S.hist = x[0]; [].forEach.call(ch.querySelectorAll('.hist'), function (c) { c.classList.remove('on'); }); b.classList.add('on'); drawList(); };
+    b.classList.add('hist'); ch.appendChild(b);
+  });
+  var fb = E('button', 'chip' + (S.full ? ' on' : ''), 'All 4 match days'); fb.onclick = function () { S.full = !S.full; fb.classList.toggle('on', S.full); drawList(); }; ch.appendChild(fb);
+  v.appendChild(ch);
+  var shown = E('div', 'shown'), list = E('div', 'plist'); v.appendChild(shown); v.appendChild(list);
+  function drawList() {
+    var qq = S.q.trim().toLowerCase();
+    var rows = ps.filter(function (p) {
+      return (!qq || p.name.toLowerCase().indexOf(qq) >= 0) && (!S.grp || p.group === S.grp) && (!S.role || p.role === S.role) &&
+        (S.hist === 'all' || (S.hist === 'ret' ? p.prev === 1 : p.prev === 0)) && (!S.full || p.days.length === 4);
+    }).sort(function (a, b) { return groupKey(a.group) - groupKey(b.group) || a.name.localeCompare(b.name); });
+    shown.textContent = rows.length + ' of ' + ps.length + ' players';
+    list.innerHTML = '';
+    if (!rows.length) { list.appendChild(E('div', 'empty', 'No players match these filters.')); return; }
+    rows.forEach(function (p) { list.appendChild(playerCard(p)); });
+  }
+  drawList();
+}
+function playerCard(p) {
+  var b = E('button', 'pc' + (p.group === 'Marquee' ? ' mq-on' : '')); b.appendChild(img(p));
+  var t = E('div', 't'); t.appendChild(E('div', 'nm', p.name)); t.appendChild(E('div', 'rl', roleLabel(p.role)));
+  var tg = E('div', 'tags'), gt = E('span', 'tag g', groupName(p.group));
+  if (p.group !== 'Marquee') { var c = colorOf(S.cat, p.group); gt.style.background = c + '22'; gt.style.color = c; }
+  tg.appendChild(gt); var h = histTag(p); if (h) tg.appendChild(h); tg.appendChild(dots(p.days));
+  t.appendChild(tg); b.appendChild(t); b.onclick = function () { openPlayer(p); }; return b;
+}
+
+function viewGroups(v) {
+  var ps = DATA[S.cat];
+  groupsOf(ps).forEach(function (g) {
+    var w = E('div', 'grp'), h = E('div', 'grp-h'), sw = E('span', 'sw'); sw.style.background = g.color;
+    h.appendChild(sw); h.appendChild(E('h3', '', groupName(g.name))); h.appendChild(E('span', 'c', g.players.length + ' players'));
+    var rm = {}; g.players.forEach(function (p) { var r = (p.role || '').replace('Wicket Keeper Batsman', 'WK Batsman'); if (r) rm[r] = (rm[r] || 0) + 1; });
+    var ret = g.players.filter(function (p) { return p.prev === 1; }).length;
+    h.appendChild(E('span', 'mix', Object.keys(rm).sort(function (a, b) { return rm[b] - rm[a]; }).map(function (r) { return rm[r] + ' ' + r; }).join(' · ') + ' · ' + ret + ' played RAPL before'));
+    w.appendChild(h);
+    var tl = E('div', 'tiles');
+    g.players.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
+      var t = E('button', 'tile'); t.appendChild(img(p)); t.appendChild(E('span', '', p.name)); t.onclick = function () { openPlayer(p); }; tl.appendChild(t);
+    });
+    w.appendChild(tl); v.appendChild(w);
+  });
+}
+
+function viewTeams(v) {
+  var c = CATS[S.cat];
+  var bn = E('div', 'banner');
+  bn.innerHTML = '<div><b>' + c.teams.length + ' teams · ' + c.squad + ' players each · ₹' + c.purse + ' purse</b>' + (c.base ? ' · base price ₹' + c.base : '') + '<br>Squads, buys and purse left fill in after the auction on Sat, 19 Dec.</div>';
+  v.appendChild(bn);
+  var g = E('div', 'teams');
+  c.teams.forEach(function (t, i) {
+    var d = E('div', 'team'), top = E('div', 'top'), cr = E('div', 'crest', initials(t[0]));
+    cr.style.background = ['#1ec8b6', '#f5821f', '#f8c246', '#60a5fa', '#a78bfa', '#f472b6', '#34d399'][i % 7];
+    top.appendChild(cr);
+    var x = E('div'); x.appendChild(E('h3', '', t[0]));
+    var ow = E('div', 'ow'); ow.appendChild(document.createTextNode(t.length > 2 ? 'Owners ' : 'Owner ')); ow.appendChild(E('b', '', t.slice(1).join(' & '))); x.appendChild(ow);
+    top.appendChild(x); d.appendChild(top);
+    var m = E('div', 'money');
+    [['Purse', '₹' + c.purse, ''], ['Used', '₹0', 'u'], ['Left', '₹' + c.purse, 'l']].forEach(function (y) { var z = E('div', y[2]); z.appendChild(E('small', '', y[0])); z.appendChild(E('b', '', y[1])); m.appendChild(z); });
+    d.appendChild(m);
+    var sq = E('div', 'sq'); sq.appendChild(E('span', '', 'Squad 0/' + c.squad)); sq.appendChild(E('span', '', c.squad + ' slots open')); d.appendChild(sq);
+    var tr = E('div', 'trk'); tr.appendChild(E('i')); d.appendChild(tr);
+    g.appendChild(d);
+  });
+  v.appendChild(g);
+}
+
+function openPlayer(p) {
+  var m = document.getElementById('modal'), b = document.getElementById('mbox'); b.innerHTML = '';
+  var x = E('button', 'x', '×'); x.setAttribute('aria-label', 'Close'); x.onclick = closeModal; b.appendChild(x);
+  var im = E('img'); im.src = p.img; im.alt = p.name; if (p.group === 'Marquee') im.style.border = '3px solid var(--gold)'; b.appendChild(im);
+  b.appendChild(E('h3', '', p.name)); b.appendChild(E('div', 'rl', roleLabel(p.role) + ' · ' + CATS[S.cat].label));
+  var tg = E('div', 'tags'), gt = E('span', 'tag g', groupName(p.group));
+  if (p.group !== 'Marquee') { var c = colorOf(S.cat, p.group); gt.style.background = c + '22'; gt.style.color = c; }
+  tg.appendChild(gt); var h = histTag(p); if (h) tg.appendChild(h); b.appendChild(tg);
+  [['Group', groupName(p.group)], ['Played RAPL before', p.prev === 1 ? 'Yes' : p.prev === 0 ? 'No' : 'Not listed'], ['Available', p.days.length ? (p.days.length === 4 ? 'All four days (23–26 Jan)' : p.days.map(function (d) { return DAY_LABELS[d]; }).join(', ')) : 'Not listed'], ['Auction status', AUCTION_DATE > new Date() ? 'In the pool' : 'See the live auction desk']].forEach(function (r) {
+    var row = E('div', 'mrow'); row.appendChild(E('span', '', r[0])); row.appendChild(E('b', '', r[1])); b.appendChild(row);
+  });
+  m.classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').onclick = function (e) { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+function render() {
+  setHash(); renderCatNav(); renderHero(); renderKpis(); renderTabs();
+  var v = document.getElementById('view'); v.innerHTML = '';
+  ({ summary: viewSummary, players: viewPlayers, groups: viewGroups, teams: viewTeams })[S.tab](v);
+}
+window.addEventListener('hashchange', function () { readHash(); render(); });
+readHash(); render();
+setInterval(renderHero, 30000);
+</script>
+</body>
+</html>

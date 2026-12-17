@@ -1673,7 +1673,7 @@ function PN(raw, ids, i) { var id = ids && ids[i]; var n = id && PNAME[id]; if (
 // To add news: put a new item in NEWS. date is YYYY-MM-DD.
 // kind: 'deadline' (countdown to a closing date), 'event' (countdown to an event day), or leave out.
 var NEWS = [
-  { date: '2026-12-19', kind: 'event', tag: 'Auction', title: 'RAPL Season 6 Player Auction', text: 'The player auction for RAPL Season 6 will be held on Saturday, 19 December 2026. Teams get ready to build their squads for the new season.' },
+  { date: '2026-12-19', kind: 'event', tag: 'Auction', title: 'RAPL Season 6 Player Auction', text: 'The player auction for RAPL Season 6 will be held on Saturday and Sunday, 19–20 December 2026. Teams get ready to build their squads for the new season.' },
   { date: '2027-01-23', kind: 'event', tag: 'Season 6', title: 'RAPL 2027 – Season 6: 23–26 January 2027', text: "Four days of 360 Circle Cricket across Men's Open, Women's Open and Men's 40+. One family. One passion. One RAPL!" }
 ];
 (function() {
@@ -1972,11 +1972,11 @@ var AUCTION = {"g":{"s5m":[["Group A",["Regency Rhinos","Anantam Eagles","White 
     // Next auction banner
     var d = new Date(2026, 11, 19); var today = new Date(); today.setHours(0, 0, 0, 0);
     var days = Math.round((d - today) / 86400000);
-    if (days >= 0) {
+    if (days >= -1) {
       var nb = E('div', 'auc-next');
       nb.appendChild(E('span', 'news-tag', 'Next auction'));
-      nb.appendChild(E('span', 'auc-next-t', 'RAPL 2027 – Season 6 · Sat, 19 Dec 2026'));
-      nb.appendChild(E('span', 'news-when', days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : 'Today'));
+      nb.appendChild(E('span', 'auc-next-t', 'RAPL 2027 – Season 6 · Sat–Sun, 19–20 Dec 2026'));
+      nb.appendChild(E('span', 'news-when', days > 1 ? 'In ' + days + ' days' : days === 1 ? 'Tomorrow' : 'On now'));
       box.appendChild(nb);
     }
   }
@@ -2198,7 +2198,7 @@ var AUCTION = {"g":{"s5m":[["Group A",["Regency Rhinos","Anantam Eagles","White 
 </script>
 <script>
 // ===== Auction Day: live board =====
-var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 Auction', date: '19 Dec 2026' };
+var LIVEAUC = { sheet: '', squad: 15, base: 200, title: 'RAPL 2027 · Season 6 Auction', date: '19–20 Dec 2026' };
 (function() {
   var home = document.getElementById('home');
   var det = document.getElementById('detail');

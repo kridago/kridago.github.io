@@ -7,7 +7,7 @@
 <title>KridaGo – RAPL 2027 Auction: Teams, Players, Groups &amp; Marquee</title>
 <meta name="description" content="RAPL 2027 (Season 6) player auction on KridaGo: every registered player in Men's Open and Men's 40+, player groups, marquee players and team purses.">
 <meta property="og:title" content="RAPL 2027 Auction · KridaGo">
-<meta property="og:description" content="Players, groups, marquee players and teams for the RAPL 2027 auction, Sat 19 Dec 2026.">
+<meta property="og:description" content="Players, groups, marquee players and teams for the RAPL 2027 auction, Sat–Sun 19–20 Dec 2026.">
 <meta property="og:image" content="https://kridago.github.io/auction/kridago-logo.png">
 <link rel="icon" type="image/png" href="/auction/kridago-logo.png">
 <style>
@@ -185,7 +185,7 @@ footer{color:var(--subtle);padding:30px 16px 10px;font-size:11.5px;text-align:ce
     <div class="grow">
       <div class="kick">RAPL 2027 · Season 6</div>
       <h1>Player Auction <span id="catTitle"></span></h1>
-      <div class="meta"><span>Sat, 19 Dec 2026</span><span>Regency Anantam Clubhouse</span><span>RAPL matches 23–26 Jan 2027</span></div>
+      <div class="meta"><span>Sat–Sun, 19–20 Dec 2026</span><span>Regency Anantam Clubhouse</span><span>RAPL matches 23–26 Jan 2027</span></div>
     </div>
     <div class="side">
       <span class="status" id="status"><i></i>Player pool</span>
@@ -259,7 +259,7 @@ function renderHero() {
     st.lastChild.textContent = 'Player pool · auction not held yet';
     var d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4);
     [[d, 'Days'], [h, 'Hrs'], [m, 'Min']].forEach(function (x) { var b = E('div'); b.appendChild(E('b', '', String(x[0]))); b.appendChild(E('small', '', x[1])); cnt.appendChild(b); });
-  } else if (diff > -864e5) {
+  } else if (diff > -2 * 864e5) {
     st.lastChild.textContent = 'Auction day';
   } else {
     st.lastChild.textContent = 'Registered player pool';
@@ -420,7 +420,7 @@ function viewGroups(v) {
 function viewTeams(v) {
   var c = CATS[S.cat];
   var bn = E('div', 'banner');
-  bn.innerHTML = '<div><b>' + c.teams.length + ' teams · ' + c.squad + ' players each · ₹' + c.purse + ' purse</b>' + (c.base ? ' · base price ₹' + c.base : '') + '<br>Squads, buys and purse left fill in after the auction on Sat, 19 Dec.</div>';
+  bn.innerHTML = '<div><b>' + c.teams.length + ' teams · ' + c.squad + ' players each · ₹' + c.purse + ' purse</b>' + (c.base ? ' · base price ₹' + c.base : '') + '<br>Squads, buys and purse left fill in after the auction on 19–20 Dec.</div>';
   v.appendChild(bn);
   var g = E('div', 'teams');
   c.teams.forEach(function (t, i) {
